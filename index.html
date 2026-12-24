@@ -391,13 +391,13 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 .top .brand svg{width:clamp(118px,14vw,168px)}
 .top .brand:hover .lg-flame-g{animation-duration:.6s}
 .top .tr{display:flex;align-items:center;gap:.5rem;padding:.35rem;border-radius:99px;background:rgba(26,17,10,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(246,234,217,.12);box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.top .cta-top{display:inline-flex;align-items:center;gap:.45rem;position:relative;overflow:hidden}
+.top .cta-top{display:inline-flex;align-items:center;gap:.45rem;position:relative}
 .top .cta-top svg{width:11px;height:15px;fill:var(--flame);transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite}
-.top .cta-top::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,179,71,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s 2s ease-in-out infinite}
+.top .cta-top::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 15%,rgba(255,179,71,.55) 50%,transparent 85%) -150% 0/60% 100% no-repeat;pointer-events:none;animation:shine 4.5s 2s ease-in-out infinite}
 .wa-top{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#25d366;transition:transform .3s}
 .wa-top svg{width:22px;height:22px;fill:#fff}
 .wa-top:hover{transform:rotate(-12deg) scale(1.08)}
-@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes shine{0%,70%{background-position:-150% 0}100%{background-position:250% 0}}
 @media(max-width:520px){.top .cta-top span{display:none}.top .cta-top{padding:.6rem .8rem}.top .cta-top::before{content:"Pedí";font-family:var(--sans);font-weight:800}}
 
 /* abajo: dock flotante con el fogón al medio */
@@ -532,14 +532,16 @@ footer{position:relative;z-index:2;border-radius:46px 46px 0 0;margin-top:-46px}
   .sg svg{width:16px;height:21px;flex:none;fill:rgba(246,234,217,.45);transition:fill .3s,transform .4s cubic-bezier(.2,1.5,.3,1)}
   .sg>span{opacity:0;transition:opacity .3s}
   .sg:hover>span,.sg.on>span{opacity:1;transition-delay:.12s}
-  .side:hover .sg.on:not(:hover)>span{opacity:0;transition-delay:0s}
+  .side:has(.sg:hover) .sg.on:not(:hover)>span{opacity:0;transition-delay:0s}
   .sg b{display:block;font-weight:400;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
   .sg small{display:block;font-size:.62rem;color:var(--cream-2);letter-spacing:.06em}
   .sg:hover{max-width:260px;border-color:rgba(255,179,71,.5)}
   .sg:hover svg{fill:var(--gold);transform:scale(1.2) rotate(-8deg)}
   .sg.on{max-width:260px;background:linear-gradient(100deg,rgba(231,83,47,.4),rgba(26,17,10,.75) 70%);border-color:rgba(231,83,47,.6)}
   .sg.on svg{fill:var(--flame);transform-origin:50% 100%;animation:flick 1.7s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(231,83,47,.9))}
-  .side:hover .sg.on:not(:hover){max-width:58px}
+  .side:has(.sg:hover) .sg.on:not(:hover){max-width:58px}
+  .side{pointer-events:none}
+  .sg{pointer-events:auto}
   .vdots{display:flex;flex-direction:column;align-items:flex-end;position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;animation:vdIn .9s .5s cubic-bezier(.2,1.2,.3,1) both}
   @keyframes vdIn{from{transform:translate(140%,-50%)}to{transform:translateY(-50%)}}
   .vdots .vline{position:absolute;right:7px;top:10px;bottom:10px;width:2px;border-radius:2px;background:rgba(246,234,217,.1)}
@@ -619,6 +621,34 @@ html:not(.anim) #top,html:not(.anim) #side,html:not(.anim) #vdots,html:not(.anim
 #static .gal img:not(.on){display:none}
 #static .card .c-acts .btn{width:100%;justify-content:center}
 #static #x-s-modelos .grid{margin-top:1.8rem}
+/* ===== hover estable: lo que se mueve al pasar el cursor conserva su zona original,
+   asi no se escapa del cursor en el borde ni entra en bucle ===== */
+.fogon::before,.vd svg{pointer-events:none}
+.next-view,.q-opt,.opt,.size-btn,.g-tab{position:relative}
+.btn,.card,.buy-step,.m-item,#views .tile{overflow:visible}
+.m-item img{border-radius:inherit}
+.m-item span{border-radius:0 0 var(--r) var(--r)}
+.tile .ti{position:absolute;inset:0;z-index:-2;overflow:hidden;border-radius:inherit}
+.tile::after{border-radius:inherit}
+@media(hover:hover){
+  .btn:hover::before,.next-view:hover::before,.q-opt:hover::before,.m-item:hover::before,.buy-step:hover::before,.card:hover::before{content:"";position:absolute}
+  .btn:hover::before{inset:-2px -2px -7px}
+  .next-view:hover::before{inset:-1px -1px -8px}
+  .q-opt:hover::before{inset:-2px -2px -2px -10px}
+  .m-item:hover::before{inset:-5px -10px -20px}
+  .buy-step:hover::before{inset:-4px -7px -14px}
+  .card:hover::before{inset:-8px -10px -20px;z-index:-1}
+}
+@media(hover:hover) and (min-width:521px){.cta-top:hover::before{content:"";position:absolute;inset:0 0 -6px}}
+.btn:active::before,.q-opt:active::before,.opt:active::before,.size-btn:active::before,.tile:active::before{content:"";position:absolute;inset:calc(-3% - 4px)}
+.g-tab:active::before{content:"";position:absolute;inset:-4px -3%}
+.fogon:active::after{content:"";position:absolute;inset:-8%;border-radius:50%}
+/* celular: el hover no queda pegado despues de tocar */
+@media(hover:none){
+  .btn:hover:not(:active),.cta-top:hover,.next-view:hover,.q-opt:hover:not(:active),.m-item:hover,.buy-step:hover{transform:none}
+  .q-opt:hover:not(.on){border-color:rgba(246,234,217,.35)}
+  .m-item:hover,.buy-step:hover{box-shadow:none}
+}
 </style>
 <style id="fxStatic">
 html:not(.anim) *:not(#fxp),html:not(.anim) *::before,html:not(.anim) *::after{animation:none!important;transition:none!important}
@@ -1259,9 +1289,11 @@ document.getElementById("filters").addEventListener("click",e=>{
   document.querySelectorAll(".card").forEach(c=>{const show=b.dataset.f==="all"||c.dataset.tags.split(" ").includes(b.dataset.f);c.classList.toggle("hide",!show);if(show){c.classList.add("in");}});
 });
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
-  grid.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-6px)`;});
-  grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform="";});
+  let T=null;const lim=v=>Math.max(-.5,Math.min(.5,v));
+  grid.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;
+    if(!T||T.c!==c){const r=c.getBoundingClientRect();T={c,x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height};}
+    const x=lim((e.pageX-T.x)/T.w-.5),y=lim((e.pageY-T.y)/T.h-.5);c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-6px)`;});
+  grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){c.style.transform="";T=null;}});
 }
 
 /* ==== FICHA (hoja) ==== */
@@ -1384,7 +1416,7 @@ document.getElementById("faq").innerHTML=F.map(([q,a])=>`<details class="rv"><su
 const tEl=document.getElementById("toast");let tT;
 function toast(s){tEl.textContent=s;tEl.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>tEl.classList.remove("on"),1800);}
 
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}}),{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);setTimeout(()=>[x.target,...x.target.querySelectorAll(":scope>.tile")].forEach(n=>n.style.transitionDelay=""),1500);}}),{threshold:.1,rootMargin:"0px 0px -5% 0px"});
 document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+"ms";io.observe(el);});
 
 /* ==== PESTAÑAS (vistas) ==== */
@@ -1407,7 +1439,7 @@ document.getElementById("vdots").insertAdjacentHTML("beforeend",ORDER.map((id,k)
 const RL={inicio:"Inicio",modelos:"Modelos",elegi:"¿Cuál?",medidas:"Medidas",guia:"Guía",historia:"Historia",armar:"Cotizar",ayuda:"Ayuda"};
 document.getElementById("rRing").insertAdjacentHTML("beforeend",ORDER.map((id,k)=>`<a class="seat" href="#${id}" data-s="${id}" style="--i:${k}"><span class="ph"><img src="${IMG[V[id].img]}" alt=""></span><span><b>${RL[id]}</b><small>${grpOf(id).t}</small></span></a>`).join(""));
 // mosaico en inicio
-document.getElementById("tiles").innerHTML=ORDER.slice(1).map((id,i)=>`<a class="tile${i===0?" big":""}" href="#${id}" style="transition-delay:${i*70}ms"><img src="${IMG[V[id].img]}" alt=""><span class="go">→</span><span class="tt"><span>${grpOf(id).t}</span><b>${V[id].label}</b><small>${V[id].d}</small></span></a>`).join("");
+document.getElementById("tiles").innerHTML=ORDER.slice(1).map((id,i)=>`<a class="tile${i===0?" big":""}" href="#${id}" style="transition-delay:${i*70}ms"><span class="ti"><img src="${IMG[V[id].img]}" alt=""></span><span class="go">→</span><span class="tt"><span>${grpOf(id).t}</span><b>${V[id].label}</b><small>${V[id].d}</small></span></a>`).join("");
 io.observe(document.getElementById("tiles"));
 // sub-pestañas en cada grupo de dos
 GROUPS.slice(1).forEach(g=>g.ids.forEach(id=>{
