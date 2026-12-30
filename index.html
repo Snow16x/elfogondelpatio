@@ -11,7 +11,7 @@ try{var st=d.createElement("style");st.textContent="@keyframes fxp{from{opacity:
 var p=d.createElement("i");p.id="fxp";p.setAttribute("aria-hidden","true");var e1=function(){go();if(p.parentNode)p.parentNode.removeChild(p)};p.addEventListener("animationend",e1);p.addEventListener("webkitAnimationEnd",e1);h.appendChild(p)}catch(e){}
 w.addEventListener("error",function(){if(!h.classList.contains("ready"))fail()});setTimeout(function(){if(!h.classList.contains("ready"))fail()},8000);})(document,window);</script>
 
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="format-detection" content="telephone=no, date=no, address=no, email=no"><style>:root{color-scheme:light;color-scheme:only light}</style>
 <title>El Fogón del Patio · Fogoneros hechos en Paraguay</title>
 <meta name="claude:search" content="Sitio web de muestra para una marca paraguaya de fogoneros, armado como app con pestañas repartidas: grupos a la izquierda, todas las pestañas a la derecha, un botón de fogón abajo que abre la ronda con todas las secciones alrededor del logo, telón de fuego que se expande desde donde tocás y chispas al tocar. Catálogo con fotos y precios, test para elegir, medidas, cotizador por WhatsApp, guía del fuego, historia y preguntas frecuentes.">
 <meta name="description" content="Fogoneros de chapa y hierro hechos en Paraguay para reunir a la familia alrededor del fuego. Catálogo 2026, cotizador y envíos a todo el país.">
@@ -1705,5 +1705,26 @@ hl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefa
 document.documentElement.classList.add("ready");
 </script>
 <script>window.__fxStatic&&window.__fxStatic()</script>
-</body>
+<script>/* red de seguridad (iPhone): si una animacion de entrada se traba, el contenido igual queda a la vista */
+(function(d,w){var V=new WeakMap(),S='.hero-logo .g-flame-in,.hero-logo .g-big,.hero-logo .g-small,.hero .kicker,.hero h1,.hero p.sub,.hero .btns,.hint,.scrolldown,.q-step.on,.g-pane.on,.view.on,.rv,.tile';
+function ms(t){return Math.max.apply(0,String(t||'0s').split(',').map(function(x){return (parseFloat(x)||0)*(/ms/.test(x)?1:1000)}))}
+function lee(c){return{o:+c.opacity,t:c.transform,k:c.clipPath||'none'}}
+function saca(e){['animation','transition','opacity','transform','clip-path','filter'].forEach(function(p){e.style.removeProperty(p)})}
+function mira(){if(d.hidden)return;var L;try{L=d.querySelectorAll(S)}catch(x){return}var H=w.innerHeight,W=w.innerWidth,now=Date.now();
+for(var i=0;i<L.length;i++){var e=L[i],x=V.get(e),r=e.getBoundingClientRect();
+if(!r.width&&!r.height){if(x){if(x.f)saca(e);V.delete(e)}continue}
+if(x&&x.f)continue;
+var alto=Math.min(r.bottom,H)-Math.max(r.top,0);
+if(alto<Math.min(120,r.height*.35)||r.right<=0||r.left>=W){if(x)V.delete(e);continue}
+var c=w.getComputedStyle(e);if(c.visibility=='hidden'){if(x)V.delete(e);continue}
+if(!x){V.set(e,{t:now,m:ms(c.animationDelay)+ms(c.animationDuration)+ms(c.transitionDelay)+ms(c.transitionDuration)+900});continue}
+if(now-x.t<x.m)continue;x.f=1;
+var a=lee(c),anim=c.animationName!='none',inf=/infinite/.test(c.animationIterationCount),mal=a.o<.06;
+if(e.getAnimations&&!inf)e.getAnimations().forEach(function(z){if(z.animationName&&z.playState!='finished')mal=true});
+if(!mal&&(inf||!anim||/(^| )swap( |$)/.test(e.className)))continue;
+e.style.setProperty('animation','none','important');var b=lee(w.getComputedStyle(e));
+if(mal){if(b.o<.06){e.style.setProperty('transition','none','important');e.style.setProperty('opacity','1','important');e.style.setProperty('transform','none','important')}if(b.k!='none')e.style.setProperty('clip-path','none','important')}
+else{if(b.o!=a.o)e.style.opacity=a.o;if(b.t!=a.t)e.style.transform=a.t;if(b.k!=a.k)e.style.clipPath=a.k}}}
+setInterval(mira,400)})(document,window);
+</script></body>
 </html>
